@@ -1,3 +1,19 @@
+## v1.2.0 (2026-12-18)
+
+### Feat
+
+- **i18n**: add formal German translation
+- make the plugin an event/organizer hybrid plugin
+
+### Fix
+
+- name the attendee on the order page when the order has several tickets
+
+### Refactor
+
+- **models**: use CheckConstraint(condition=) instead of check=
+- **permissions**: use pretix's current permission names
+
 ## v1.1.0 (2026-11-24)
 
 ### Feat
