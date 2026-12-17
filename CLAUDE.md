@@ -66,5 +66,5 @@ Remove an entry once it is fixed.
 - B3: settings key `attendance_certificate_self_service` is not prefixed with the plugin name.
 - C1: template toggle/assign are not logged; the log display for `...sent.attendee` looks up `OrderPosition` by `id` but `positionid` is stored.
 - D2: no data shredder for the recipient/subject/message stored in `...sent.attendee` log entries.
-- E1: default mail subject/text in `models.py` are untranslated English literals; `de` catalog is nearly empty.
+- E1: default mail subject/text in `models.py` are untranslated English literals.
 - G4: several mutating views lack permission-denial tests.
