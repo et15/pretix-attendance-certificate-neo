@@ -32,7 +32,7 @@
                     {% endif %}
                 </td>
                 <td>
-                    {% if "can_change_event_settings" in request.eventpermset %}
+                    {% if "event.settings.general:write" in request.eventpermset %}
                         <form class="form-inline" method="post"
                                 action="{% url "plugins:pretix_attendance_certificate_neo:layouts.toggle" organizer=request.event.organizer.slug event=request.event.slug layout=row.layout.pk %}">
                             {% csrf_token %}
@@ -55,7 +55,7 @@
                     {% endif %}
                 </td>
                 <td class="text-right flip">
-                    {% if "can_change_event_settings" in request.eventpermset %}
+                    {% if "event.settings.general:write" in request.eventpermset %}
                         <form class="form-inline helper-display-inline" method="post"
                                 action="{% url "plugins:pretix_attendance_certificate_neo:layouts.copy" organizer=request.event.organizer.slug event=request.event.slug layout=row.layout.pk %}">
                             {% csrf_token %}
@@ -83,7 +83,7 @@
     </table>
 
     <h3>{% trans "Templates for this event only" %}</h3>
-    {% if "can_change_event_settings" in request.eventpermset %}
+    {% if "event.settings.general:write" in request.eventpermset %}
         <a href="{% url "plugins:pretix_attendance_certificate_neo:layouts.add" organizer=request.event.organizer.slug event=request.event.slug %}"
                 class="btn btn-default">
             <span class="fa fa-plus"></span>
@@ -102,7 +102,7 @@
             {% with l=row.layout %}
             <tr>
                 <td><strong>
-                    {% if "can_change_event_settings" in request.eventpermset %}
+                    {% if "event.settings.general:write" in request.eventpermset %}
                         <a href="{% url "plugins:pretix_attendance_certificate_neo:edit" organizer=request.event.organizer.slug event=request.event.slug layout=l.pk %}">
                             {{ l.name }}
                         </a>
@@ -115,7 +115,7 @@
                     {% endif %}
                 </td>
                 <td class="text-right flip">
-                    {% if "can_change_event_settings" in request.eventpermset %}
+                    {% if "event.settings.general:write" in request.eventpermset %}
                         <form class="form-inline helper-display-inline" method="post"
                                 action="{% url "plugins:pretix_attendance_certificate_neo:layouts.toggle" organizer=request.event.organizer.slug event=request.event.slug layout=l.pk %}">
                             {% csrf_token %}
@@ -193,7 +193,7 @@
                 {% trans "Only for paid orders, after the event is over, and only for attendees who were checked in on any check-in list. Templates tied to a check-in list additionally need a check-in on that list." %}
             </p>
         </div>
-        {% if "can_change_event_settings" in request.eventpermset %}
+        {% if "event.settings.general:write" in request.eventpermset %}
             <button type="submit" class="btn btn-primary">{% trans "Save" %}</button>
         {% endif %}
     </form>

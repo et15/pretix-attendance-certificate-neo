@@ -31,9 +31,9 @@ from pretix_attendance_certificate_neo.views.presale import (
 def control_nav_import(sender, request=None, **kwargs):
     url = resolve(request.path_info)
     p = request.user.has_event_permission(
-        request.organizer, request.event, "can_change_settings", request
+        request.organizer, request.event, "event.settings.general:write", request
     ) or request.user.has_event_permission(
-        request.organizer, request.event, "can_view_orders", request
+        request.organizer, request.event, "event.orders:read", request
     )
     if not p:
         return []
@@ -84,13 +84,11 @@ def control_nav_import(sender, request=None, **kwargs):
 @receiver(nav_organizer, dispatch_uid="certificate_of_attendance_nav_organizer")
 def control_nav_organizer_import(sender, request=None, organizer=None, **kwargs):
     if not request.user.has_organizer_permission(
-        organizer, "can_change_organizer_settings", request=request
+        organizer, "organizer.settings.general:write", request=request
     ):
         return []
-    if not organizer.events.filter(
-        plugins__icontains="pretix_attendance_certificate_neo"
-    ).exists():
-        return []
+    # No check whether the plugin is enabled: as a hybrid plugin, pretix only
+    # sends nav_organizer to it when it is enabled for the organizer.
     url = resolve(request.path_info)
     return [
         {

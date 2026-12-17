@@ -42,13 +42,13 @@ class EditorView(BaseEditorView):
             raise PermissionDenied()
         if self.layout.organizer_id:
             allowed = request.user.has_organizer_permission(
-                request.organizer, "can_change_organizer_settings", request=request
+                request.organizer, "organizer.settings.general:write", request=request
             )
         else:
             allowed = request.user.has_event_permission(
                 request.organizer,
                 request.event,
-                "can_change_event_settings",
+                "event.settings.general:write",
                 request=request,
             )
         if not allowed:

@@ -75,7 +75,7 @@ class AttendanceCertificateLayout(LoggedModel):
     class Meta:
         constraints = [
             models.CheckConstraint(
-                check=(
+                condition=(
                     Q(event__isnull=False, organizer__isnull=True)
                     | Q(event__isnull=True, organizer__isnull=False)
                 ),

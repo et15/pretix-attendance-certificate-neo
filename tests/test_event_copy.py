@@ -63,7 +63,10 @@ def test_event_copy_copies_organizer_layout_activation(event, organizer_layout):
 def test_event_copy_skips_activation_across_organizers(event, organizer_layout):
     with scopes_disabled():
         organizer_layout.active_events.add(event)
-        other_organizer = Organizer.objects.create(name="Other", slug="other")
+        # Enabled there too, so the receiver runs and its own check is tested.
+        other_organizer = Organizer.objects.create(
+            name="Other", slug="other", plugins="pretix_attendance_certificate_neo"
+        )
         new_event = _new_event(other_organizer, slug="other-event")
 
         event_copy_data.send(sender=new_event, other=event)

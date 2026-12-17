@@ -13,6 +13,10 @@ original plugin; data of the original plugin is not taken over.
 
 pretix 2026.7.0 or newer and Python 3.11 or newer.
 
+The plugin is enabled for the organizer and then for each event that uses it
+(pretix does the organizer part itself when someone with permission to change
+the organizer settings enables it for an event).
+
 ## Templates
 
 Templates either belong to one event or are managed organizer-wide (*Certificate
@@ -104,8 +108,8 @@ The private key is stored unencrypted in the pretix database.
    application with pretix's plugin registry.
 5. Execute `make` within this directory to compile translations.
 6. Restart your local pretix server. You can now use the plugin from this
-   repository for your events by enabling it in the 'plugins' tab in the
-   settings.
+   repository by enabling it in the 'plugins' tab of the organizer and of
+   your events.
 
 This plugin has CI set up to enforce a few code style rules with
 [Ruff](https://docs.astral.sh/ruff/). To check your plugin for rule violations,

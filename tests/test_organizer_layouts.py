@@ -5,6 +5,7 @@ from django.test import RequestFactory
 from django.urls import reverse
 from django_scopes import scopes_disabled
 from pretix.base.models import Team, User
+from pretix.control.signals import nav_organizer
 
 from pretix_attendance_certificate_neo.models import AttendanceCertificateLayout
 from pretix_attendance_certificate_neo.signals import control_nav_organizer_import
@@ -191,20 +192,33 @@ def test_nav_entry_hidden_without_permission(event):
     assert entries == []
 
 
+def _nav_labels_via_signal(event, user):
+    responses = nav_organizer.send(
+        event.organizer,
+        request=_nav_request(event, user),
+        organizer=event.organizer,
+    )
+    return [entry["label"] for _, entries in responses for entry in entries or []]
+
+
 @pytest.mark.django_db
-def test_nav_entry_hidden_without_active_event(event):
+def test_nav_entry_shown_when_enabled_for_organizer(organizer_client, event):
     with scopes_disabled():
-        user = User.objects.create_user("orgadmin2@dummy.dummy", "orgadmin2")
-        Team.objects.create(
-            organizer=event.organizer, can_change_organizer_settings=True
-        ).members.add(user)
-        event.plugins = ""
-        event.save()
+        user = User.objects.get(email="orgadmin@dummy.dummy")
+        labels = _nav_labels_via_signal(event, user)
+    assert "Certificate templates" in labels
+
+
+@pytest.mark.django_db
+def test_nav_entry_hidden_when_not_enabled_for_organizer(organizer_client, event):
+    # Hybrid plugin: pretix sends nav_organizer only if it is enabled for the
+    # organizer, even when an event of the organizer uses it.
     with scopes_disabled():
-        entries = control_nav_organizer_import(
-            None, request=_nav_request(event, user), organizer=event.organizer
-        )
-    assert entries == []
+        user = User.objects.get(email="orgadmin@dummy.dummy")
+        event.organizer.plugins = ""
+        event.organizer.save()
+        labels = _nav_labels_via_signal(event, user)
+    assert "Certificate templates" not in labels
 
 
 @pytest.mark.django_db
