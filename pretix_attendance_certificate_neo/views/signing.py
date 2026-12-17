@@ -25,7 +25,7 @@ LOG_ACTION = "pretix.plugins.pretix_attendance_certificate_neo.signing.changed"
 
 
 class SigningMixin(OrganizerDetailViewMixin, OrganizerPermissionRequiredMixin):
-    permission = "can_change_organizer_settings"
+    permission = "organizer.settings.general:write"
 
     def get_current(self):
         return OrganizerSigningCertificate.objects.filter(

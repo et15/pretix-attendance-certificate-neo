@@ -30,7 +30,7 @@ class EventLayoutFormMixin:
 
 class EventLayoutListView(EventPermissionRequiredMixin, TemplateView):
     template_name = "pretix_attendance_certificate_neo/event_layout_list.html"
-    permission = ("can_change_event_settings", "can_view_orders")
+    permission = ("event.settings.general:write", "event.orders:read")
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
@@ -72,20 +72,23 @@ class EventLayoutListView(EventPermissionRequiredMixin, TemplateView):
             SELF_SERVICE_SETTING, as_type=bool, default=False
         )
         ctx["can_edit_organizer_layouts"] = self.request.user.has_organizer_permission(
-            event.organizer, "can_change_organizer_settings", request=self.request
+            event.organizer, "organizer.settings.general:write", request=self.request
         )
         return ctx
 
 
 def _require_change_permission(request):
     if not request.user.has_event_permission(
-        request.organizer, request.event, "can_change_event_settings", request=request
+        request.organizer,
+        request.event,
+        "event.settings.general:write",
+        request=request,
     ):
         raise PermissionDenied(_("You do not have permission to view this content."))
 
 
 class EventLayoutToggleView(EventPermissionRequiredMixin, TemplateView):
-    permission = ("can_change_event_settings", "can_view_orders")
+    permission = ("event.settings.general:write", "event.orders:read")
 
     @transaction.atomic
     def post(self, request, *args, **kwargs):
@@ -156,7 +159,7 @@ class EventLayoutCopyView(EventPermissionRequiredMixin, View):
     original keeps its activation state, so nothing changes for attendees
     until someone deliberately switches over."""
 
-    permission = "can_change_event_settings"
+    permission = "event.settings.general:write"
 
     @transaction.atomic
     def post(self, request, *args, **kwargs):
@@ -213,7 +216,7 @@ class EventLayoutAssignView(EventPermissionRequiredMixin, TemplateView):
     """Saves, for every available template, the check-in list it is tied to,
     plus the self-service switch."""
 
-    permission = ("can_change_event_settings", "can_view_orders")
+    permission = ("event.settings.general:write", "event.orders:read")
 
     def post(self, request, *args, **kwargs):
         _require_change_permission(request)
@@ -248,7 +251,7 @@ class EventLayoutCreateView(
 ):
     model = AttendanceCertificateLayout
     template_name = "pretix_attendance_certificate_neo/event_layout_edit.html"
-    permission = "can_change_event_settings"
+    permission = "event.settings.general:write"
     form_class = OrganizerLayoutForm
 
     def get_success_url(self):
@@ -281,7 +284,7 @@ class EventLayoutUpdateView(
 ):
     model = AttendanceCertificateLayout
     template_name = "pretix_attendance_certificate_neo/event_layout_edit.html"
-    permission = "can_change_event_settings"
+    permission = "event.settings.general:write"
     form_class = OrganizerLayoutForm
     context_object_name = "layout"
 
@@ -320,7 +323,7 @@ class EventLayoutUpdateView(
 class EventLayoutDeleteView(EventPermissionRequiredMixin, CompatDeleteView):
     model = AttendanceCertificateLayout
     template_name = "pretix_attendance_certificate_neo/event_layout_delete.html"
-    permission = "can_change_event_settings"
+    permission = "event.settings.general:write"
     context_object_name = "layout"
 
     def get_object(self, queryset=None):

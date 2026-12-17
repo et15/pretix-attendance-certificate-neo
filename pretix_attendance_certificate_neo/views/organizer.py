@@ -23,7 +23,7 @@ class OrganizerLayoutListView(
 ):
     model = AttendanceCertificateLayout
     template_name = "pretix_attendance_certificate_neo/organizer_layout_list.html"
-    permission = "can_change_organizer_settings"
+    permission = "organizer.settings.general:write"
     context_object_name = "layouts"
 
     def get_queryset(self):
@@ -59,7 +59,7 @@ class OrganizerLayoutCreateView(
 ):
     model = AttendanceCertificateLayout
     template_name = "pretix_attendance_certificate_neo/organizer_layout_edit.html"
-    permission = "can_change_organizer_settings"
+    permission = "organizer.settings.general:write"
     form_class = OrganizerLayoutForm
 
     def get_success_url(self):
@@ -92,7 +92,7 @@ class OrganizerLayoutUpdateView(
 ):
     model = AttendanceCertificateLayout
     template_name = "pretix_attendance_certificate_neo/organizer_layout_edit.html"
-    permission = "can_change_organizer_settings"
+    permission = "organizer.settings.general:write"
     form_class = OrganizerLayoutForm
     context_object_name = "layout"
 
@@ -130,7 +130,7 @@ class OrganizerLayoutDeleteView(
 ):
     model = AttendanceCertificateLayout
     template_name = "pretix_attendance_certificate_neo/organizer_layout_delete.html"
-    permission = "can_change_organizer_settings"
+    permission = "organizer.settings.general:write"
     context_object_name = "layout"
 
     def get_object(self, queryset=None):

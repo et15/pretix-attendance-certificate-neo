@@ -72,7 +72,7 @@ def resolve_requested_layout(request, position):
 
 
 class DownloadCertificateView(EventPermissionRequiredMixin, View):
-    permission = "can_view_orders"
+    permission = "event.orders:read"
 
     def get(self, request, *args, **kwargs):
         position = _get_position(request, kwargs["position"])
@@ -92,7 +92,7 @@ class DownloadCertificateView(EventPermissionRequiredMixin, View):
 
 
 class SendCertificateView(EventPermissionRequiredMixin, View):
-    permission = "can_change_orders"
+    permission = "event.orders:write"
 
     def post(self, request, *args, **kwargs):
         position = _get_position(request, kwargs["position"])
