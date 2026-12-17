@@ -29,6 +29,6 @@ class Migration(migrations.Migration):
         ),
         migrations.AddConstraint(
             model_name='attendancecertificatelayout',
-            constraint=models.CheckConstraint(check=models.Q(models.Q(('event__isnull', False), ('organizer__isnull', True)), models.Q(('event__isnull', True), ('organizer__isnull', False)), _connector='OR'), name='attendance_certificate_layout_event_xor_organizer'),
+            constraint=models.CheckConstraint(condition=models.Q(models.Q(('event__isnull', False), ('organizer__isnull', True)), models.Q(('event__isnull', True), ('organizer__isnull', False)), _connector='OR'), name='attendance_certificate_layout_event_xor_organizer'),
         ),
     ]
