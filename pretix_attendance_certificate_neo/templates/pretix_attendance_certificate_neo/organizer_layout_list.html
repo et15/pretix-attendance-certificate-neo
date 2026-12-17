@@ -31,15 +31,9 @@
         {% for row in layouts %}
             <tr>
                 <td><strong>
-                    {% if anchor_event %}
-                        <a href="{% url "plugins:pretix_attendance_certificate_neo:edit" organizer=request.organizer.slug event=anchor_event.slug layout=row.layout.pk %}">
-                            {{ row.layout.name }}
-                        </a>
-                    {% else %}
-                        <a href="{% url "plugins:pretix_attendance_certificate_neo:organizer.layouts.update" organizer=request.organizer.slug layout=row.layout.pk %}">
-                            {{ row.layout.name }}
-                        </a>
-                    {% endif %}
+                    <a href="{% url "plugins:pretix_attendance_certificate_neo:organizer.layouts.editor" organizer=request.organizer.slug layout=row.layout.pk %}">
+                        {{ row.layout.name }}
+                    </a>
                 </strong></td>
                 <td>
                     {% if row.active_events %}
@@ -51,10 +45,8 @@
                     {% endif %}
                 </td>
                 <td class="text-right flip">
-                    {% if anchor_event %}
-                        <a href="{% url "plugins:pretix_attendance_certificate_neo:edit" organizer=request.organizer.slug event=anchor_event.slug layout=row.layout.pk %}"
-                                class="btn btn-default btn-sm" title="{% trans "Edit layout" %}" data-toggle="tooltip"><i class="fa fa-id-card"></i></a>
-                    {% endif %}
+                    <a href="{% url "plugins:pretix_attendance_certificate_neo:organizer.layouts.editor" organizer=request.organizer.slug layout=row.layout.pk %}"
+                            class="btn btn-default btn-sm" title="{% trans "Edit layout" %}" data-toggle="tooltip"><i class="fa fa-id-card"></i></a>
                     <a href="{% url "plugins:pretix_attendance_certificate_neo:organizer.layouts.update" organizer=request.organizer.slug layout=row.layout.pk %}"
                             class="btn btn-default btn-sm" title="{% trans "Edit name and email text" %}" data-toggle="tooltip"><i class="fa fa-edit"></i></a>
                     <a href="{% url "plugins:pretix_attendance_certificate_neo:organizer.layouts.delete" organizer=request.organizer.slug layout=row.layout.pk %}"
@@ -68,13 +60,4 @@
         {% endfor %}
         </tbody>
     </table>
-    {% if not anchor_event %}
-        <p class="text-muted">
-            {% blocktrans trimmed %}
-                No event of this organizer has the attendance certificate plugin enabled yet, so
-                the visual layout cannot be edited here until one does (name and email text can
-                still be edited regardless).
-            {% endblocktrans %}
-        </p>
-    {% endif %}
 {% endblock %}

@@ -343,10 +343,17 @@ def test_organizer_create_is_not_restricted_by_event_names(
 # --- Renaming in the layout editor -----------------------------------------
 
 
+def _editor_url(event, layout):
+    if layout.organizer_id:
+        return reverse(
+            URL_PREFIX + "organizer.layouts.editor",
+            kwargs={"organizer": event.organizer.slug, "layout": layout.pk},
+        )
+    return _event_url("edit", event, layout=layout.pk)
+
+
 def _editor_save(client, event, layout, name):
-    return client.post(
-        _event_url("edit", event, layout=layout.pk), {"data": "[]", "name": name}
-    ).json()
+    return client.post(_editor_url(event, layout), {"data": "[]", "name": name}).json()
 
 
 @pytest.mark.django_db
@@ -424,9 +431,7 @@ def test_editor_page_of_organizer_template_lists_names_of_activated_events(
     other = _other_event(event)
     AttendanceCertificateLayout.objects.create(event=other, name="Elsewhere")
     organizer_layout.active_events.add(event)
-    response = organizer_client.get(
-        _event_url("edit", event, layout=organizer_layout.pk)
-    )
+    response = organizer_client.get(_editor_url(event, organizer_layout))
     assert _name_check(response)["taken"] == ["default"]
 
 

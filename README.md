@@ -24,6 +24,13 @@ templates* in the organizer settings) and activated per event. A template can be
 tied to a check-in list, so only attendees checked in on that list are eligible
 for it; attendees can be eligible for several templates.
 
+Organizer-wide templates are edited in the organizer settings, not in an event.
+Their layout editor offers the questions and item attributes of all events of
+the organizer. Such a field is filled in from the event the certificate is made
+for, matched by the question's identifier (or the attribute's name); in an
+event without it, the field stays empty. To use one event's questions only,
+copy the template to that event and edit the copy.
+
 ![Certificate of attendance templates of an event](https://raw.githubusercontent.com/et15/pretix-attendance-certificate-neo/main/docs/screenshots/event-templates.png)
 
 ## Sending certificates

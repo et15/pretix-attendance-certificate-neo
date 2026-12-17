@@ -41,19 +41,30 @@ def _update_url(event, layout):
 
 def _editor_url(event, layout):
     return reverse(
-        "plugins:pretix_attendance_certificate_neo:edit",
-        kwargs={
-            "organizer": event.organizer.slug,
-            "event": event.slug,
-            "layout": layout.pk,
-        },
+        "plugins:pretix_attendance_certificate_neo:organizer.layouts.editor",
+        kwargs={"organizer": event.organizer.slug, "layout": layout.pk},
     )
 
 
 @pytest.mark.django_db
-def test_list_links_to_editor_via_anchor_event(
+def test_list_links_to_organizer_editor(organizer_client, event, organizer_layout):
+    response = organizer_client.get(_list_url(event))
+    assert _editor_url(event, organizer_layout) in response.rendered_content
+    assert (
+        "/control/event/"
+        not in response.rendered_content.split(organizer_layout.name)[0].rsplit(
+            "<tr>", 1
+        )[-1]
+    )
+
+
+@pytest.mark.django_db
+def test_list_links_to_editor_without_plugin_enabled_event(
     organizer_client, event, organizer_layout
 ):
+    with scopes_disabled():
+        event.disable_plugin("pretix_attendance_certificate_neo")
+        event.save()
     response = organizer_client.get(_list_url(event))
     assert _editor_url(event, organizer_layout) in response.rendered_content
 
