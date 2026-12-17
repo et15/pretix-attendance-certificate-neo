@@ -87,10 +87,8 @@ def control_nav_organizer_import(sender, request=None, organizer=None, **kwargs)
         organizer, "organizer.settings.general:write", request=request
     ):
         return []
-    if not organizer.events.filter(
-        plugins__icontains="pretix_attendance_certificate_neo"
-    ).exists():
-        return []
+    # No check whether the plugin is enabled: as a hybrid plugin, pretix only
+    # sends nav_organizer to it when it is enabled for the organizer.
     url = resolve(request.path_info)
     return [
         {

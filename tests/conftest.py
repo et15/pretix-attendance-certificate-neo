@@ -72,7 +72,9 @@ def reset_locale():
 
 @pytest.fixture
 def event():
-    organizer = Organizer.objects.create(name="Dummy", slug="dummy")
+    organizer = Organizer.objects.create(
+        name="Dummy", slug="dummy", plugins="pretix_attendance_certificate_neo"
+    )
     event = Event.objects.create(
         organizer=organizer,
         name="Dummy",

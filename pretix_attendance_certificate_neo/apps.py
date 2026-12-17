@@ -3,7 +3,7 @@ from django.utils.translation import gettext_lazy
 from . import __version__
 
 try:
-    from pretix.base.plugins import PLUGIN_LEVEL_EVENT, PluginConfig
+    from pretix.base.plugins import PLUGIN_LEVEL_EVENT_ORGANIZER_HYBRID, PluginConfig
 except ImportError:
     raise RuntimeError(
         "Please use pretix 2026.7.0 or above to run this plugin!",
@@ -23,7 +23,10 @@ class PluginApp(PluginConfig):
         version = __version__
         category = "FEATURE"
         compatibility = "pretix>=2026.7.0"
-        level = PLUGIN_LEVEL_EVENT
+        # Hybrid: enabled for the organizer (organizer-wide templates, signing
+        # certificate) and per event. pretix only offers nav_organizer to
+        # organizer-level and hybrid plugins in the future.
+        level = PLUGIN_LEVEL_EVENT_ORGANIZER_HYBRID
         settings_links = []
         navigation_links = []
 
