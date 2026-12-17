@@ -1,48 +1,844 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
+"Project-Id-Version: pretix-attendance-certificate-neo\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2017-03-07 19:01+0100\n"
-"PO-Revision-Date: \n"
-"Last-Translator: Python Italia\n"
-"Language-Team: \n"
+"POT-Creation-Date: 2026-12-17 22:56+0000\n"
+"PO-Revision-Date: 2026-12-17 12:00+0000\n"
+"Last-Translator: Erik Thiel <erik.thiel@jdav-hessen.de>\n"
+"Language-Team: German\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: apps.py
 msgid "Attendance Certificate Neo"
 msgstr "Teilnahmebescheinigung Neo"
 
+#: apps.py
+msgid "Create Attendance Certificates for your attendees"
+msgstr "Erstellen Sie Teilnahmebescheinigungen für Ihre Teilnehmer*innen"
+
+#: forms.py
+#, python-brace-format
+msgid ""
+"Placeholders: {event} (event name), {name} (attendee's full name), "
+"{name_for_salutation} (name as used in a salutation, e.g. \"Mr Doe\"), "
+"{code} (order code), {url} (link to the order page). Heads-up: "
+"{name_given_name} (first name) and {name_family_name} (last name) only exist "
+"for events that collect the name in parts. For any other event they are sent "
+"as literal text, so use {name} if the template is shared between events. "
+"Which further placeholders exist (e.g. event meta data) depends on the event."
+msgstr ""
+"Platzhalter: {event} (Veranstaltungsname), {name} (vollständiger Name der "
+"Teilnehmer*in), {name_for_salutation} (Name, wie er in einer Anrede "
+"verwendet wird, z. B. „Herr Doe“), {code} (Code der Anmeldung), {url} (Link "
+"zur Seite der Anmeldung). Hinweis: {name_given_name} (Vorname) und "
+"{name_family_name} (Nachname) gibt es nur bei Veranstaltungen, die den Namen "
+"in Teilen abfragen. Bei allen anderen Veranstaltungen werden sie als "
+"Klartext verschickt – verwenden Sie daher {name}, wenn die Vorlage von "
+"mehreren Veranstaltungen genutzt wird. Welche weiteren Platzhalter es gibt "
+"(z. B. Metadaten der Veranstaltung), hängt von der Veranstaltung ab."
+
+#: forms.py
+msgid "Please enter the address of a timestamp server."
+msgstr "Bitte geben Sie die Adresse eines Zeitstempel-Servers ein."
+
+#: forms.py models.py
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+#: templates/pretix_attendance_certificate_neo/organizer_layout_list.html
+msgid "Name"
+msgstr ""
+
+#: forms.py
+msgid "Shown as the signer, e.g. the name of your organization."
+msgstr "Wird als Unterzeichner angezeigt, z. B. der Name Ihrer Organisation."
+
+#: forms.py
+msgid "Organization"
+msgstr "Organisation"
+
+#: forms.py
+msgid "Validity in years"
+msgstr "Gültigkeit in Jahren"
+
+#: forms.py
+msgid ""
+"Signed documents stay verifiable after expiry, but new certificates can only "
+"be signed with a certificate you replace in time."
+msgstr ""
+"Signierte Dokumente bleiben auch nach dem Ablauf prüfbar, neue "
+"Bescheinigungen können Sie aber nur mit einem gültigen Zertifikat signieren. "
+"Ersetzen Sie es deshalb rechtzeitig."
+
+#: forms.py
+msgid "Certificate with private key (.p12 / .pfx)"
+msgstr "Zertifikat mit privatem Schlüssel (.p12 / .pfx)"
+
+#: forms.py
+msgid "Password"
+msgstr ""
+
+#: forms.py
+msgid "The file could not be read. Check the file and the password."
+msgstr ""
+"Die Datei konnte nicht gelesen werden. Prüfen Sie die Datei und das Passwort."
+
+#: models.py
+msgid "Email subject"
+msgstr ""
+
+#: models.py
+msgid "Email text"
+msgstr "E-Mail-Text"
+
+#: models.py
+#, python-brace-format
+msgid ""
+"This template is active for events that already have an active template "
+"named \"{name}\": {events}. Active templates of an event need different "
+"names."
+msgstr ""
+"Diese Vorlage ist in Veranstaltungen aktiv, die bereits eine aktive Vorlage "
+"namens „{name}“ haben: {events}. Aktive Vorlagen einer Veranstaltung "
+"brauchen unterschiedliche Namen."
+
+#: models.py
+#, python-brace-format
+msgid ""
+"This event already has an active template named \"{name}\". Active templates "
+"of an event need different names."
+msgstr ""
+"Diese Veranstaltung hat bereits eine aktive Vorlage namens „{name}“. Aktive "
+"Vorlagen einer Veranstaltung brauchen unterschiedliche Namen."
+
+#: models.py
+#, python-brace-format
+msgid ""
+"The template \"{name}\" cannot be activated: this event already has an "
+"active template with the same name. Rename or deactivate one of them first."
+msgstr ""
+"Die Vorlage „{name}“ kann nicht aktiviert werden: Diese Veranstaltung hat "
+"bereits eine aktive Vorlage mit demselben Namen. Benennen Sie zuerst eine "
+"der beiden um oder deaktivieren Sie sie."
+
+#: models.py
+msgid "Off"
+msgstr ""
+
+#: models.py
+msgid "On, if possible (sign without if unreachable)"
+msgstr "An, wenn möglich (ohne Zeitstempel signieren, falls nicht erreichbar)"
+
+#: models.py
+msgid "On, required (fail if unreachable)"
+msgstr "An, erforderlich (Fehler, falls nicht erreichbar)"
+
+#: models.py
+msgid "Sign certificates of attendance"
+msgstr "Teilnahmebescheinigungen signieren"
+
+#: models.py
+msgid ""
+"If enabled, every certificate of attendance of this organizer is digitally "
+"signed with this certificate."
+msgstr ""
+"Wenn aktiviert, wird jede Teilnahmebescheinigung dieses Veranstalters mit "
+"diesem Zertifikat digital signiert."
+
+#: models.py
+msgid "Reason"
+msgstr ""
+
+#: models.py
+msgid "Stored in the signature, shown by PDF readers."
+msgstr "Wird in der Signatur gespeichert und von PDF-Readern angezeigt."
+
+#: models.py
+msgid "Trusted timestamp"
+msgstr "Vertrauenswürdiger Zeitstempel"
+
+#: models.py
+msgid ""
+"A timestamp from an independent time stamping authority (RFC 3161) proves "
+"when a certificate was signed and keeps the signature verifiable after your "
+"certificate expires. If the authority is unreachable, \"if possible\" signs "
+"without a timestamp and logs a warning, \"required\" refuses to create the "
+"certificate (e.g. the mail run stops)."
+msgstr ""
+"Ein Zeitstempel einer unabhängigen Zeitstempelstelle (RFC 3161) belegt, wann "
+"eine Bescheinigung signiert wurde, und hält die Signatur auch nach dem "
+"Ablauf Ihres Zertifikats prüfbar. Ist die Zeitstempelstelle nicht "
+"erreichbar, signiert „An, wenn möglich“ ohne Zeitstempel und schreibt eine "
+"Warnung ins Log, „An, erforderlich“ erstellt die Bescheinigung nicht (z. B. "
+"bricht dann der E-Mail-Versand ab)."
+
+#: models.py
+msgid "Timestamp server URL"
+msgstr "Adresse des Zeitstempel-Servers"
+
+#: models.py
+msgid ""
+"Address of the time stamping authority, e.g. http://timestamp.digicert.com "
+"or http://timestamp.sectigo.com. Only a hash of the signature is sent, never "
+"the document."
+msgstr ""
+"Adresse der Zeitstempelstelle, z. B. http://timestamp.digicert.com oder "
+"http://timestamp.sectigo.com. Es wird nur ein Hash der Signatur gesendet, "
+"nie das Dokument."
+
+#: models.py
+msgid "Check-in list"
+msgstr ""
+
+#: models.py
+msgid ""
+"Only attendees checked in on this list are eligible for the template. Leave "
+"empty to make it available to everyone."
+msgstr ""
+"Nur Teilnehmer*innen, die auf dieser Liste eingecheckt sind, bekommen diese "
+"Bescheinigung ausgestellt. Leer lassen, um sie allen zur Verfügung zu "
+"stellen."
+
+#: models.py templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid "Active"
+msgstr ""
+
+#: models.py
+msgid ""
+"Deactivated templates are not offered for this event. This is set "
+"automatically when the tied check-in list is deleted."
+msgstr ""
+"Deaktivierte Vorlagen werden für diese Veranstaltung nicht angeboten. Das "
+"passiert automatisch, wenn die verknüpfte Check-in-Liste gelöscht wird."
+
+#: render.py signals.py
+#: templates/pretix_attendance_certificate_neo/control_order_position_buttons.html
+#: templates/pretix_attendance_certificate_neo/presale_certificates.html
+#: views/signing.py
+msgid "Certificate of attendance"
+msgstr "Teilnahmebescheinigung"
+
+#: signals.py
+msgid "Templates"
+msgstr "Vorlagen"
+
+#: signals.py
+msgid "Send out certificates"
+msgstr "Bescheinigungen verschicken"
+
+#: signals.py
+msgid "Certificate templates"
+msgstr "Bescheinigungsvorlagen"
+
+#: signals.py
+#, python-brace-format
+msgid ""
+"An email has been sent with the certificate of attendance to attendee "
+"\"{attendee_name}\""
+msgstr ""
+"Eine E-Mail mit der Teilnahmebescheinigung wurde an „{attendee_name}“ "
+"gesendet."
+
+#: signals.py
+msgid "The layout of the certificate of attendance has been changed."
+msgstr "Das Layout der Teilnahmebescheinigung wurde geändert."
+
+#: signals.py
+msgid "A certificate of attendance template has been deleted."
+msgstr "Eine Vorlage für Teilnahmebescheinigungen wurde gelöscht."
+
+#: signals.py
+#, python-brace-format
+msgid ""
+"The certificate template \"{name}\" was created as a copy of the organizer-"
+"wide template \"{source}\"."
+msgstr ""
+"Die Bescheinigungsvorlage „{name}“ wurde als Kopie der veranstalterweiten "
+"Vorlage „{source}“ angelegt."
+
+#: signals.py
+#, python-brace-format
+msgid "The certificate template \"{layout}\" was activated for this event."
+msgstr ""
+"Die Bescheinigungsvorlage „{layout}“ wurde für diese Veranstaltung aktiviert."
+
+#: signals.py
+#, python-brace-format
+msgid "The certificate template \"{layout}\" was deactivated for this event."
+msgstr ""
+"Die Bescheinigungsvorlage „{layout}“ wurde für diese Veranstaltung "
+"deaktiviert."
+
+#: signals.py
+#, python-brace-format
+msgid ""
+"The certificate template \"{layout}\" was deactivated because its check-in "
+"list \"{checkin_list}\" was deleted."
+msgstr ""
+"Die Bescheinigungsvorlage „{layout}“ wurde deaktiviert, weil ihre Check-in-"
+"Liste „{checkin_list}“ gelöscht wurde."
+
+#: signals.py
+msgid "The signing certificate for certificates of attendance was changed."
+msgstr ""
+"Das Zertifikat zum Signieren der Teilnahmebescheinigungen wurde geändert."
+
+#: signals.py
+msgid "The certificate of attendance has been sent out to all attendees."
+msgstr "Die Teilnahmebescheinigung wurde an alle Teilnehmer*innen verschickt."
+
+#: signing.py
+msgid "Only http(s) addresses are allowed."
+msgstr "Es sind nur http(s)-Adressen erlaubt."
+
+#: signing.py
+msgid "The host name could not be resolved."
+msgstr "Der Hostname konnte nicht aufgelöst werden."
+
+#: signing.py
+msgid "Addresses in internal networks are not allowed."
+msgstr "Adressen in internen Netzen sind nicht erlaubt."
+
+#: templates/pretix_attendance_certificate_neo/control_order_position_buttons.html
+#, python-format
+msgid "Not checked in on \"%(list)s\""
+msgstr "Nicht auf „%(list)s“ eingecheckt"
+
+#: templates/pretix_attendance_certificate_neo/control_order_position_buttons.html
+msgid "Email certificate of attendance"
+msgstr "Teilnahmebescheinigung per E-Mail senden"
+
+#: templates/pretix_attendance_certificate_neo/event_layout_delete.html
+#: templates/pretix_attendance_certificate_neo/organizer_layout_delete.html
+msgid "Delete template"
+msgstr "Vorlage löschen"
+
+#: templates/pretix_attendance_certificate_neo/event_layout_delete.html
+#: templates/pretix_attendance_certificate_neo/organizer_layout_delete.html
+msgid "Delete template:"
+msgstr "Vorlage löschen:"
+
+#: templates/pretix_attendance_certificate_neo/event_layout_delete.html
+msgid "Are you sure you want to delete this template?"
+msgstr "Möchten Sie diese Vorlage wirklich löschen?"
+
+#: templates/pretix_attendance_certificate_neo/event_layout_delete.html
+#: templates/pretix_attendance_certificate_neo/organizer_layout_delete.html
+msgid "Cancel"
+msgstr ""
+
+#: templates/pretix_attendance_certificate_neo/event_layout_delete.html
+#: templates/pretix_attendance_certificate_neo/organizer_layout_delete.html
+msgid "Delete"
+msgstr ""
+
+#: templates/pretix_attendance_certificate_neo/event_layout_edit.html
+#: templates/pretix_attendance_certificate_neo/organizer_layout_edit.html
+msgid "Edit template"
+msgstr "Vorlage bearbeiten"
+
+#: templates/pretix_attendance_certificate_neo/event_layout_edit.html
+#: templates/pretix_attendance_certificate_neo/organizer_layout_edit.html
+#: templates/pretix_attendance_certificate_neo/organizer_layout_list.html
+msgid "Create a new template"
+msgstr "Neue Vorlage erstellen"
+
+#: templates/pretix_attendance_certificate_neo/event_layout_edit.html
+#: templates/pretix_attendance_certificate_neo/organizer_layout_edit.html
+#, python-format
+msgid "Edit template: %(name)s"
+msgstr "Vorlage bearbeiten: %(name)s"
+
+#: templates/pretix_attendance_certificate_neo/event_layout_edit.html
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+#: templates/pretix_attendance_certificate_neo/organizer_layout_edit.html
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid "Save"
+msgstr ""
+
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+#: templates/pretix_attendance_certificate_neo/organizer_layout_list.html
+msgid "Certificate of attendance templates"
+msgstr "Vorlagen für Teilnahmebescheinigungen"
+
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid "Organizer-wide templates"
+msgstr "Veranstalterweite Vorlagen"
+
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid ""
+"These templates are managed centrally for your whole organizer. Activate the "
+"ones you want to use for this event."
+msgstr ""
+"Diese Vorlagen werden zentral für Ihren gesamten Veranstalter verwaltet. "
+"Aktivieren Sie die, die Sie für diese Veranstaltung nutzen möchten."
+
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid "Used for this event"
+msgstr "Für diese Veranstaltung genutzt"
+
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid "Active - click to deactivate"
+msgstr "Aktiv – zum Deaktivieren klicken"
+
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid "Inactive - click to activate"
+msgstr "Inaktiv – zum Aktivieren klicken"
+
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid "Inactive"
+msgstr ""
+
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
 msgid "Copy to this event"
 msgstr "In diese Veranstaltung kopieren"
 
-msgid "This template is active for events that already have an active template named \"{name}\": {events}. Active templates of an event need different names."
-msgstr "Diese Vorlage ist in Veranstaltungen aktiv, die bereits eine aktive Vorlage namens „{name}“ haben: {events}. Aktive Vorlagen einer Veranstaltung brauchen unterschiedliche Namen."
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+#: templates/pretix_attendance_certificate_neo/organizer_layout_list.html
+msgid "Edit layout"
+msgstr "Layout bearbeiten"
 
-msgid "This event already has an active template named \"{name}\". Active templates of an event need different names."
-msgstr "Diese Veranstaltung hat bereits eine aktive Vorlage namens „{name}“. Aktive Vorlagen einer Veranstaltung brauchen unterschiedliche Namen."
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+#: templates/pretix_attendance_certificate_neo/organizer_layout_list.html
+msgid "Edit name and email text"
+msgstr "Namen und E-Mail-Text bearbeiten"
 
-msgid "The template \"{name}\" cannot be activated: this event already has an active template with the same name. Rename or deactivate one of them first."
-msgstr "Die Vorlage „{name}“ kann nicht aktiviert werden: Diese Veranstaltung hat bereits eine aktive Vorlage mit demselben Namen. Benennen Sie zuerst eine der beiden um oder deaktivieren Sie sie."
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid "Your organizer has not created any templates yet."
+msgstr "Ihr Veranstalter hat noch keine Vorlagen erstellt."
 
-msgid "The template \"{name}\" could not be copied because its background PDF is missing. Please ask an administrator of your organizer to upload the background of the organizer-wide template again."
-msgstr "Die Vorlage „{name}“ konnte nicht kopiert werden, weil ihre Hintergrund-PDF fehlt. Bitten Sie eine Administratorin oder einen Administrator Ihres Veranstalters, den Hintergrund der veranstalterweiten Vorlage erneut hochzuladen."
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid "Templates for this event only"
+msgstr "Vorlagen nur für diese Veranstaltung"
 
-msgid "The template \"{name}\" has been copied to this event. The copy is deactivated: edit it and activate it when it is ready."
-msgstr "Die Vorlage „{name}“ wurde in diese Veranstaltung kopiert. Die Kopie ist deaktiviert: Bearbeiten Sie sie und aktivieren Sie sie, sobald sie fertig ist."
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid "Create a new template for this event"
+msgstr "Neue Vorlage für diese Veranstaltung erstellen"
 
-msgid "Another active template of this event already uses this name. Please choose a different name."
-msgstr "Eine andere aktive Vorlage dieser Veranstaltung verwendet diesen Namen bereits. Bitte wählen Sie einen anderen Namen."
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid "Deactivated"
+msgstr "Deaktiviert"
 
-msgid "An event in which this template is active already has an active template with this name. Please choose a different name."
-msgstr "Eine Veranstaltung, in der diese Vorlage aktiv ist, hat bereits eine aktive Vorlage mit diesem Namen. Bitte wählen Sie einen anderen Namen."
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid "Deactivate"
+msgstr ""
 
-msgid "The certificate template \"{name}\" was created as a copy of the organizer-wide template \"{source}\"."
-msgstr "Die Bescheinigungsvorlage „{name}“ wurde als Kopie der veranstalterweiten Vorlage „{source}“ angelegt."
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid "Make sure the template is tied to the right check-in list afterwards."
+msgstr ""
+"Stellen Sie danach sicher, dass die Vorlage mit der richtigen Check-in-Liste "
+"verknüpft ist."
 
-msgid "The certificate template \"{layout}\" was activated for this event."
-msgstr "Die Bescheinigungsvorlage „{layout}“ wurde für diese Veranstaltung aktiviert."
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid "Reactivate"
+msgstr ""
 
-msgid "The certificate template \"{layout}\" was deactivated for this event."
-msgstr "Die Bescheinigungsvorlage „{layout}“ wurde für diese Veranstaltung deaktiviert."
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid "You haven't created any event-specific templates yet."
+msgstr "Sie haben noch keine veranstaltungsspezifischen Vorlagen erstellt."
+
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid "Who gets which certificate"
+msgstr "Wer bekommt welche Bescheinigung"
+
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid ""
+"Tie a template to a check-in list (for example \"Passed the course\") so "
+"only attendees checked in on that list are eligible for it. Attendees can be "
+"eligible for several templates."
+msgstr ""
+"Verknüpfen Sie eine Vorlage mit einer Check-in-Liste (z. B. „Kurs "
+"bestanden“), damit nur Teilnehmer*innen dafür in Frage kommen, die auf "
+"dieser Liste eingecheckt sind. Teilnehmer*innen können für mehrere Vorlagen "
+"in Frage kommen."
+
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+#: views/emails.py
+msgid "Template"
+msgstr ""
+
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid "Only for attendees checked in on"
+msgstr "Nur für Teilnehmer*innen, die eingecheckt sind auf"
+
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid "Everyone"
+msgstr ""
+
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid "No templates are available for this event yet."
+msgstr "Für diese Veranstaltung sind noch keine Vorlagen verfügbar."
+
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid "Let attendees download their certificate from their order page"
+msgstr ""
+"Teilnehmer*innen können ihre Bescheinigung auf der Seite ihrer Anmeldung "
+"herunterladen"
+
+#: templates/pretix_attendance_certificate_neo/event_layout_list.html
+msgid ""
+"Only for paid orders, after the event is over, and only for attendees who "
+"were checked in on any check-in list. Templates tied to a check-in list "
+"additionally need a check-in on that list."
+msgstr ""
+"Nur für bezahlte Anmeldungen, nach Ende der Veranstaltung und nur für "
+"Teilnehmer*innen, die auf irgendeiner Check-in-Liste eingecheckt wurden. "
+"Vorlagen, die mit einer Check-in-Liste verknüpft sind, erfordern zusätzlich "
+"einen Check-in auf dieser Liste."
+
+#: templates/pretix_attendance_certificate_neo/history_fragment_attendance_certificate.html
+msgid "Sent to attendees"
+msgstr "An Teilnehmer*innen gesendet"
+
+#: templates/pretix_attendance_certificate_neo/organizer_layout_delete.html
+msgid ""
+"Are you sure you want to delete this template? It will no longer be "
+"available for any event, even if it is currently activated there."
+msgstr ""
+"Möchten Sie diese Vorlage wirklich löschen? Sie ist danach für keine "
+"Veranstaltung mehr verfügbar, auch wenn sie dort aktuell aktiviert ist."
+
+#: templates/pretix_attendance_certificate_neo/organizer_layout_list.html
+msgid ""
+"These templates are available to all events of this organizer. Each event "
+"can choose which of them to use in addition to its own event-specific "
+"templates."
+msgstr ""
+"Diese Vorlagen stehen allen Veranstaltungen dieses Veranstalters zur "
+"Verfügung. Jede Veranstaltung kann wählen, welche davon sie zusätzlich zu "
+"ihren eigenen Vorlagen nutzt."
+
+#: templates/pretix_attendance_certificate_neo/organizer_layout_list.html
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid "Digital signature"
+msgstr "Digitale Signatur"
+
+#: templates/pretix_attendance_certificate_neo/organizer_layout_list.html
+msgid "Used in events"
+msgstr "In Veranstaltungen genutzt"
+
+#: templates/pretix_attendance_certificate_neo/organizer_layout_list.html
+msgid "Not used by any event yet"
+msgstr "Noch von keiner Veranstaltung genutzt"
+
+#: templates/pretix_attendance_certificate_neo/organizer_layout_list.html
+msgid "You haven't created any organizer-wide templates yet."
+msgstr "Sie haben noch keine veranstalterweiten Vorlagen erstellt."
+
+#: templates/pretix_attendance_certificate_neo/organizer_layout_list.html
+msgid ""
+"No event of this organizer has the attendance certificate plugin enabled "
+"yet, so the visual layout cannot be edited here until one does (name and "
+"email text can still be edited regardless)."
+msgstr ""
+"Bei keiner Veranstaltung dieses Veranstalters ist das "
+"Teilnahmebescheinigungs-Plugin bisher aktiviert. Das visuelle Layout kann "
+"hier deshalb erst bearbeitet werden, wenn es bei einer aktiviert ist (Name "
+"und E-Mail-Text lassen sich trotzdem bearbeiten)."
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid "Digital signature of certificates of attendance"
+msgstr "Digitale Signatur der Teilnahmebescheinigungen"
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid ""
+"Every certificate of attendance of this organizer can be signed with a "
+"certificate of your organization. PDF readers then show whether the document "
+"really comes from you and whether it has been modified since. The signature "
+"is invisible; readers display it in their signature panel."
+msgstr ""
+"Jede Teilnahmebescheinigung dieses Veranstalters kann mit einem Zertifikat "
+"Ihrer Organisation signiert werden. PDF-Reader zeigen dann an, ob das "
+"Dokument wirklich von Ihnen stammt und ob es seitdem verändert wurde. Die "
+"Signatur ist unsichtbar; Reader zeigen sie in ihrem Signaturbereich an."
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid "Current certificate"
+msgstr "Aktuelles Zertifikat"
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid "Signer"
+msgstr "Unterzeichner"
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid "Valid from"
+msgstr ""
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid "Valid until"
+msgstr ""
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid "expired"
+msgstr ""
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid "SHA-256 fingerprint"
+msgstr "SHA-256-Fingerabdruck"
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid "Embedded CA chain"
+msgstr "Eingebettete CA-Kette"
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid "none"
+msgstr "keine"
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid "Download public certificate"
+msgstr "Öffentliches Zertifikat herunterladen"
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid ""
+"Publish the public certificate (e.g. on your website, together with the "
+"fingerprint) so recipients can add it to their PDF reader's trusted "
+"certificates and verify your signature. Without that, readers show the "
+"signer as \"unknown\", but still detect later modifications. CA certificates "
+"contained in an imported file are embedded in every signed PDF; readers "
+"offer to trust them, but recipients should compare the fingerprint with the "
+"one you published."
+msgstr ""
+"Veröffentlichen Sie das öffentliche Zertifikat (z. B. auf Ihrer Website, "
+"zusammen mit dem Fingerabdruck), damit Empfänger*innen es zu den "
+"vertrauenswürdigen Zertifikaten ihres PDF-Readers hinzufügen und Ihre "
+"Signatur prüfen können. Ohne das zeigen Reader den Unterzeichner als "
+"„unbekannt“ an, erkennen spätere Änderungen aber trotzdem. CA-Zertifikate "
+"aus einer importierten Datei werden in jede signierte PDF eingebettet; "
+"Reader bieten an, ihnen zu vertrauen. Empfänger*innen sollten aber den "
+"Fingerabdruck mit dem von Ihnen veröffentlichten vergleichen."
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid "This certificate has expired. Replace it below."
+msgstr "Dieses Zertifikat ist abgelaufen. Ersetzen Sie es unten."
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid ""
+"No certificate is configured. Certificates of attendance are not signed."
+msgstr ""
+"Es ist kein Zertifikat hinterlegt. Teilnahmebescheinigungen werden nicht "
+"signiert."
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid "Create a self-signed certificate"
+msgstr "Selbstsigniertes Zertifikat erstellen"
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid ""
+"This replaces the current certificate. Signatures of already sent documents "
+"stay valid, but you need to publish the new public certificate."
+msgstr ""
+"Dadurch wird das aktuelle Zertifikat ersetzt. Signaturen bereits versendeter "
+"Dokumente bleiben gültig, Sie müssen aber das neue öffentliche Zertifikat "
+"veröffentlichen."
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid "Create certificate"
+msgstr "Zertifikat erstellen"
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid "Import an existing certificate"
+msgstr "Vorhandenes Zertifikat importieren"
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid "Import"
+msgstr ""
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid "Remove certificate (stop signing)"
+msgstr "Zertifikat entfernen (Signieren beenden)"
+
+#: templates/pretix_attendance_certificate_neo/organizer_signing.html
+msgid ""
+"The private key is stored in the pretix database and never leaves the "
+"server. Back up your database accordingly."
+msgstr ""
+"Der private Schlüssel liegt in der pretix-Datenbank und verlässt den Server "
+"nie. Sichern Sie Ihre Datenbank entsprechend."
+
+#: templates/pretix_attendance_certificate_neo/presale_certificates.html
+msgid "Download certificate of attendance"
+msgstr "Teilnahmebescheinigung herunterladen"
+
+#: templates/pretix_attendance_certificate_neo/send_form_fragment_attendance_certificate.html
+msgid ""
+"This email will be sent to all attendees with an admission ticket. If the "
+"template is tied to a check-in list, only to those checked in on that list."
+msgstr ""
+"Diese E-Mail wird an alle Teilnehmer*innen mit einem Einlass-Ticket "
+"gesendet. Ist die Vorlage mit einer Check-in-Liste verknüpft, nur an die, "
+"die auf dieser Liste eingecheckt sind."
+
+#: templates/pretix_attendance_certificate_neo/send_form_fragment_attendance_certificate.html
+msgid "Use this template's email text"
+msgstr "E-Mail-Text dieser Vorlage verwenden"
+
+#: templates/pretix_attendance_certificate_neo/send_form_fragment_attendance_certificate.html
+msgid ""
+"Fills the subject/text below from the selected template - you can still edit "
+"them afterwards."
+msgstr ""
+"Füllt Betreff und Text unten aus der gewählten Vorlage – Sie können sie "
+"danach noch bearbeiten."
+
+#: views/editor.py views/event_templates.py
+msgid "You do not have permission to view this content."
+msgstr ""
+
+#: views/editor.py
+msgid ""
+"Another active template of this event already uses this name. Please choose "
+"a different name."
+msgstr ""
+"Eine andere aktive Vorlage dieser Veranstaltung verwendet diesen Namen "
+"bereits. Bitte wählen Sie einen anderen Namen."
+
+#: views/editor.py
+msgid ""
+"An event in which this template is active already has an active template "
+"with this name. Please choose a different name."
+msgstr ""
+"Eine Veranstaltung, in der diese Vorlage aktiv ist, hat bereits eine aktive "
+"Vorlage mit diesem Namen. Bitte wählen Sie einen anderen Namen."
+
+#: views/editor.py
+msgid "Attendance Certificate layout"
+msgstr "Layout der Teilnahmebescheinigung"
+
+#: views/emails.py
+msgid ""
+"Multiple templates are available for this event - choose which one to send "
+"out. Templates tied to a check-in list only go to attendees checked in on "
+"that list."
+msgstr ""
+"Für diese Veranstaltung sind mehrere Vorlagen verfügbar – wählen Sie aus, "
+"welche verschickt werden soll. Vorlagen, die mit einer Check-in-Liste "
+"verknüpft sind, gehen nur an Teilnehmer*innen, die auf dieser Liste "
+"eingecheckt sind."
+
+#: views/emails.py
+msgid "Attendance Certificate"
+msgstr "Teilnahmebescheinigung"
+
+#: views/emails.py
+msgid "Send out the attendance certificates to attendees."
+msgstr "Teilnahmebescheinigungen an Teilnehmer*innen verschicken."
+
+#: views/emails.py
+#, python-format
+msgid "%(number)s matching ticket"
+msgid_plural "%(number)s matching tickets"
+msgstr[0] "%(number)s passendes Ticket"
+msgstr[1] "%(number)s passende Tickets"
+
+#: views/event_templates.py
+#, python-brace-format
+msgid "The template \"{name}\" is now available for this event."
+msgstr "Die Vorlage „{name}“ ist jetzt für diese Veranstaltung verfügbar."
+
+#: views/event_templates.py
+#, python-brace-format
+msgid "The template \"{name}\" is no longer available for this event."
+msgstr "Die Vorlage „{name}“ ist für diese Veranstaltung nicht mehr verfügbar."
+
+#: views/event_templates.py
+#, python-brace-format
+msgid ""
+"The template \"{name}\" could not be copied because its background PDF is "
+"missing. Please ask an administrator of your organizer to upload the "
+"background of the organizer-wide template again."
+msgstr ""
+"Die Vorlage „{name}“ konnte nicht kopiert werden, weil ihre Hintergrund-PDF "
+"fehlt. Bitten Sie eine Administratorin oder einen Administrator Ihres "
+"Veranstalters, den Hintergrund der veranstalterweiten Vorlage erneut "
+"hochzuladen."
+
+#: views/event_templates.py
+#, python-brace-format
+msgid ""
+"The template \"{name}\" has been copied to this event. The copy is "
+"deactivated: edit it and activate it when it is ready."
+msgstr ""
+"Die Vorlage „{name}“ wurde in diese Veranstaltung kopiert. Die Kopie ist "
+"deaktiviert: Bearbeiten Sie sie und aktivieren Sie sie, sobald sie fertig "
+"ist."
+
+#: views/event_templates.py views/organizer.py views/signing.py
+msgid "Your changes could not be saved."
+msgstr ""
+
+#: views/event_templates.py views/organizer.py views/signing.py
+msgid "Your changes have been saved."
+msgstr ""
+
+#: views/event_templates.py views/organizer.py
+msgid "The template has been created."
+msgstr "Die Vorlage wurde erstellt."
+
+#: views/event_templates.py views/organizer.py
+msgid "The template has been deleted."
+msgstr "Die Vorlage wurde gelöscht."
+
+#: views/positions.py
+msgid "The requested template is not available for this event."
+msgstr "Die angeforderte Vorlage ist für diese Veranstaltung nicht verfügbar."
+
+#: views/positions.py
+#, python-brace-format
+msgid ""
+"This attendee is not eligible for the template \"{name}\" (not checked in on "
+"list \"{checkin_list}\")."
+msgstr ""
+"Diese Teilnehmer*in kommt für die Vorlage „{name}“ nicht in Frage (nicht auf "
+"der Liste „{checkin_list}“ eingecheckt)."
+
+#: views/positions.py
+msgid ""
+"No certificate of attendance layout has been configured for this event yet."
+msgstr ""
+"Für diese Veranstaltung wurde noch kein Layout für Teilnahmebescheinigungen "
+"eingerichtet."
+
+#: views/positions.py
+msgid ""
+"This attendee is not eligible for any certificate of attendance template."
+msgstr ""
+"Diese Teilnehmer*in kommt für keine Vorlage für Teilnahmebescheinigungen in "
+"Frage."
+
+#: views/positions.py
+msgid ""
+"Multiple templates are available for this attendee - please pick one from "
+"the list."
+msgstr ""
+"Für diese Teilnehmer*in sind mehrere Vorlagen verfügbar – bitte wählen Sie "
+"eine aus der Liste aus."
+
+#: views/positions.py
+msgid "This attendee has no email address to send the certificate to."
+msgstr ""
+"Diese Teilnehmer*in hat keine E-Mail-Adresse, an die die Bescheinigung "
+"gesendet werden kann."
+
+#: views/positions.py
+#, python-brace-format
+msgid "The certificate of attendance is being sent to {recipient}."
+msgstr "Die Teilnahmebescheinigung wird an {recipient} gesendet."
+
+#: views/signing.py
+msgid "A new self-signed certificate has been created."
+msgstr "Ein neues selbstsigniertes Zertifikat wurde erstellt."
+
+#: views/signing.py
+msgid "The certificate has been imported."
+msgstr "Das Zertifikat wurde importiert."
+
+#: views/signing.py
+msgid ""
+"The certificate has been removed. Certificates of attendance are no longer "
+"signed."
+msgstr ""
+"Das Zertifikat wurde entfernt. Teilnahmebescheinigungen werden nicht mehr "
+"signiert."
