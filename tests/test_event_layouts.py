@@ -81,6 +81,13 @@ def _editor_url(event, layout):
     )
 
 
+def _organizer_editor_url(event, layout):
+    return reverse(
+        "plugins:pretix_attendance_certificate_neo:organizer.layouts.editor",
+        kwargs={"organizer": event.organizer.slug, "layout": layout.pk},
+    )
+
+
 def _organizer_update_url(event, layout):
     return reverse(
         "plugins:pretix_attendance_certificate_neo:organizer.layouts.update",
@@ -102,15 +109,19 @@ def test_list_offers_design_and_mail_text_buttons_for_organizer_layouts(
     organizer_client, event, organizer_layout
 ):
     content = organizer_client.get(_list_url(event)).rendered_content
-    assert _editor_url(event, organizer_layout) in content
+    assert _organizer_editor_url(event, organizer_layout) in content
+    assert _editor_url(event, organizer_layout) not in content
     assert _organizer_update_url(event, organizer_layout) in content
 
 
 @pytest.mark.django_db
 def test_list_names_link_to_editor(organizer_client, event, layout, organizer_layout):
     content = organizer_client.get(_list_url(event)).rendered_content
-    for lay in (layout, organizer_layout):
-        href = re.escape(_editor_url(event, lay))
+    for lay, url in (
+        (layout, _editor_url(event, layout)),
+        (organizer_layout, _organizer_editor_url(event, organizer_layout)),
+    ):
+        href = re.escape(url)
         pattern = rf'<a href="{href}">\s*{re.escape(lay.name)}\s*</a>'
         assert re.search(pattern, content)
 
@@ -120,7 +131,7 @@ def test_list_hides_organizer_layout_buttons_without_organizer_permission(
     logged_in_client, event, organizer_layout
 ):
     content = logged_in_client.get(_list_url(event)).rendered_content
-    assert _editor_url(event, organizer_layout) not in content
+    assert _organizer_editor_url(event, organizer_layout) not in content
     assert _organizer_update_url(event, organizer_layout) not in content
 
 
@@ -300,11 +311,12 @@ def test_editing_organizer_layout_requires_organizer_permission(
 
 
 @pytest.mark.django_db
-def test_editing_organizer_layout_with_organizer_permission(
+def test_event_editor_redirects_organizer_layout_to_organizer_editor(
     organizer_client, event, organizer_layout
 ):
     response = organizer_client.get(_editor_url(event, organizer_layout))
-    assert response.status_code == 200
+    assert response.status_code == 302
+    assert response["Location"] == _organizer_editor_url(event, organizer_layout)
 
 
 # --- placeholder help text -------------------------------------------------

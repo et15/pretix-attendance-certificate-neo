@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pretix-attendance-certificate-neo\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 22:56+0000\n"
+"POT-Creation-Date: 2026-12-17 23:46+0000\n"
 "PO-Revision-Date: 2026-12-17 12:00+0000\n"
 "Last-Translator: Erik Thiel <erik.thiel@jdav-hessen.de>\n"
 "Language-Team: German\n"
@@ -528,17 +528,6 @@ msgstr "Noch von keiner Veranstaltung genutzt"
 msgid "You haven't created any organizer-wide templates yet."
 msgstr "Sie haben noch keine veranstalterweiten Vorlagen erstellt."
 
-#: templates/pretix_attendance_certificate_neo/organizer_layout_list.html
-msgid ""
-"No event of this organizer has the attendance certificate plugin enabled "
-"yet, so the visual layout cannot be edited here until one does (name and "
-"email text can still be edited regardless)."
-msgstr ""
-"Bei keiner Veranstaltung dieses Veranstalters ist das "
-"Teilnahmebescheinigungs-Plugin bisher aktiviert. Das visuelle Layout kann "
-"hier deshalb erst bearbeitet werden, wenn es bei einer aktiviert ist (Name "
-"und E-Mail-Text lassen sich trotzdem bearbeiten)."
-
 #: templates/pretix_attendance_certificate_neo/organizer_signing.html
 msgid "Digital signature of certificates of attendance"
 msgstr "Digitale Signatur der Teilnahmebescheinigungen"
@@ -683,10 +672,6 @@ msgstr ""
 "Füllt Betreff und Text unten aus der gewählten Vorlage – Sie können sie "
 "danach noch bearbeiten."
 
-#: views/editor.py views/event_templates.py
-msgid "You do not have permission to view this content."
-msgstr ""
-
 #: views/editor.py
 msgid ""
 "Another active template of this event already uses this name. Please choose "
@@ -706,6 +691,23 @@ msgstr ""
 #: views/editor.py
 msgid "Attendance Certificate layout"
 msgstr "Layout der Teilnahmebescheinigung"
+
+#: views/editor.py views/event_templates.py
+msgid "You do not have permission to view this content."
+msgstr ""
+
+#: views/editor.py
+msgid "Sample event"
+msgstr "Beispielveranstaltung"
+
+#: views/editor.py
+msgid "Invalid height/width given."
+msgstr "Ungültige Höhe/Breite angegeben."
+
+#: views/editor.py
+#, python-brace-format
+msgid "Unfortunately, we were unable to process this PDF file ({reason})."
+msgstr "Wir konnten diese PDF-Datei leider nicht verarbeiten ({reason})."
 
 #: views/emails.py
 msgid ""

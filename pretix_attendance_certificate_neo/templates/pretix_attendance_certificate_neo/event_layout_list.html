@@ -24,7 +24,7 @@
             <tr>
                 <td>
                     {% if can_edit_organizer_layouts %}
-                        <a href="{% url "plugins:pretix_attendance_certificate_neo:edit" organizer=request.event.organizer.slug event=request.event.slug layout=row.layout.pk %}">
+                        <a href="{% url "plugins:pretix_attendance_certificate_neo:organizer.layouts.editor" organizer=request.event.organizer.slug layout=row.layout.pk %}">
                             {{ row.layout.name }}
                         </a>
                     {% else %}
@@ -67,7 +67,7 @@
                         </form>
                     {% endif %}
                     {% if can_edit_organizer_layouts %}
-                        <a href="{% url "plugins:pretix_attendance_certificate_neo:edit" organizer=request.event.organizer.slug event=request.event.slug layout=row.layout.pk %}"
+                        <a href="{% url "plugins:pretix_attendance_certificate_neo:organizer.layouts.editor" organizer=request.event.organizer.slug layout=row.layout.pk %}"
                                 class="btn btn-default btn-sm" title="{% trans "Edit layout" %}" data-toggle="tooltip"><i class="fa fa-id-card"></i></a>
                         <a href="{% url "plugins:pretix_attendance_certificate_neo:organizer.layouts.update" organizer=request.event.organizer.slug layout=row.layout.pk %}"
                                 class="btn btn-default btn-sm" title="{% trans "Edit name and email text" %}" data-toggle="tooltip"><i class="fa fa-edit"></i></a>

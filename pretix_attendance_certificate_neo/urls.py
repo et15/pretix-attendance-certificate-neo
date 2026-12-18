@@ -1,6 +1,10 @@
 from django.urls import re_path
 
-from .views.editor import EditorView
+from .views.editor import (
+    EditorView,
+    OrganizerEditorBackgroundView,
+    OrganizerEditorView,
+)
 from .views.emails import SendCertificateEmailView
 from .views.event_templates import (
     EventLayoutAssignView,
@@ -76,6 +80,16 @@ urlpatterns = [
         r"^control/organizer/(?P<organizer>[^/]+)/attendance-certificate/templates/(?P<layout>\d+)/edit$",
         OrganizerLayoutUpdateView.as_view(),
         name="organizer.layouts.update",
+    ),
+    re_path(
+        r"^control/organizer/(?P<organizer>[^/]+)/attendance-certificate/templates/(?P<layout>\d+)/editor$",
+        OrganizerEditorView.as_view(),
+        name="organizer.layouts.editor",
+    ),
+    re_path(
+        r"^control/organizer/(?P<organizer>[^/]+)/attendance-certificate/editor/background/(?P<filename>[^/]+)\.pdf$",
+        OrganizerEditorBackgroundView.as_view(),
+        name="organizer.layouts.editor.background",
     ),
     re_path(
         r"^control/organizer/(?P<organizer>[^/]+)/attendance-certificate/templates/(?P<layout>\d+)/delete$",
