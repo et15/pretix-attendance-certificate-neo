@@ -797,3 +797,11 @@ msgstr "Die Bescheinigungsvorlage „{layout}“ wurde für diese Veranstaltung 
 
 msgid "The certificate template \"{layout}\" was deactivated for this event."
 msgstr "Die Bescheinigungsvorlage „{layout}“ wurde für diese Veranstaltung deaktiviert."
+
+#: views/editor.py
+msgid "Sample event"
+msgstr "Beispielveranstaltung"
+
+#: views/editor.py
+msgid "Invalid height/width given."
+msgstr "Ungültige Höhe/Breite angegeben."

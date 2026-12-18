@@ -707,7 +707,7 @@ msgstr "Ungültige Höhe/Breite angegeben."
 #: views/editor.py
 #, python-brace-format
 msgid "Unfortunately, we were unable to process this PDF file ({reason})."
-msgstr "Leider konnten wir diese PDF-Datei nicht verarbeiten ({reason})."
+msgstr "Wir konnten diese PDF-Datei leider nicht verarbeiten ({reason})."
 
 #: views/emails.py
 msgid ""
